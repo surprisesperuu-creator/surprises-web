@@ -83,8 +83,11 @@ export default async function OcasionPage({ params }: OcasionPageProps) {
           </div>
         </section>
 
-        {/* Otras ocasiones */}
-        <div className="mt-5 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
+        {/* Otras ocasiones: mismos círculos con anillo degradado que en el inicio */}
+        <nav
+          aria-label="Ocasiones"
+          className="-mx-4 mt-4 flex snap-x gap-4 overflow-x-auto px-4 pb-3 pt-4 [scrollbar-width:none] sm:mx-0 sm:justify-center sm:gap-8 sm:px-0"
+        >
           {OCASIONES.map((otra) => {
             const activa = otra.slug === ocasion.slug;
             return (
@@ -92,22 +95,34 @@ export default async function OcasionPage({ params }: OcasionPageProps) {
                 key={otra.slug}
                 href={`/ocasion/${otra.slug}`}
                 aria-current={activa ? "page" : undefined}
-                className={`flex shrink-0 items-center gap-2 rounded-full border py-1.5 pl-1.5 pr-4 text-sm font-medium transition-colors ${
-                  activa
-                    ? "border-[#C1375D] bg-[#C1375D] text-white"
-                    : "border-stone-200 bg-white text-stone-700 hover:border-[#C1375D] hover:text-[#C1375D]"
-                }`}
+                className="group flex w-[80px] shrink-0 snap-start flex-col items-center gap-2 sm:w-[104px]"
               >
-                <AppImage
-                  src={miniatura(otra.imagen, 80, 80)}
-                  alt=""
-                  className="size-7 rounded-full object-cover"
-                />
-                {otra.nombre}
+                <span
+                  className={`block rounded-full p-[3px] transition-transform duration-300 group-hover:scale-105 ${
+                    activa
+                      ? "scale-105 bg-gradient-to-tr from-[#F5BECC] via-[#E64980] to-[#A01C46] shadow-[0_8px_24px_-10px_rgba(160,28,70,0.6)]"
+                      : "bg-gradient-to-tr from-[#F5BECC] via-[#E64980]/70 to-[#A01C46]/70"
+                  }`}
+                >
+                  <span className="block size-[70px] overflow-hidden rounded-full border-[3px] border-white bg-rose-100 sm:size-[92px]">
+                    <AppImage
+                      src={miniatura(otra.imagen, 240, 240)}
+                      alt={otra.nombre}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    />
+                  </span>
+                </span>
+                <span
+                  className={`font-display text-sm font-semibold sm:text-[15px] ${
+                    activa ? "text-[#A01C46] underline decoration-2 underline-offset-4" : "text-[#C1375D]"
+                  }`}
+                >
+                  {otra.nombre}
+                </span>
               </Link>
             );
           })}
-        </div>
+        </nav>
 
         {/* Productos de la tienda */}
         {hayProductos && (
