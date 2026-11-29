@@ -5,6 +5,8 @@
  * Cuando la migración esté aplicada, esto se carga desde el admin y este
  * archivo se elimina.
  */
+import { DESCRIPCIONES_CATALOGO, FOTOS_CATALOGO } from "./catalogo-2026";
+
 const DESCRIPCIONES: Record<string, string> = {
   // Pack Cuadro Calendario 2027
   "38b15ddb-a6d3-4a78-a4eb-9cadfbcdf471": [
@@ -68,10 +70,10 @@ const FOTOS: Record<string, string[]> = {
 };
 
 export function descripcionDeProducto(id: string): string | null {
-  return DESCRIPCIONES[id] ?? null;
+  return DESCRIPCIONES[id] ?? DESCRIPCIONES_CATALOGO[id] ?? null;
 }
 
 /** Fotos adicionales del producto (sin la imagen principal). */
 export function fotosDeProducto(id: string): string[] {
-  return FOTOS[id] ?? [];
+  return FOTOS[id] ?? FOTOS_CATALOGO[id] ?? [];
 }
