@@ -2,22 +2,24 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Camera, HandHeart, MessageCircle, Truck } from "lucide-react";
+import { ArrowRight, MessageCircle } from "lucide-react";
 
 import { useApiData } from "@/lib/api/use-api-data";
 import { storeApi } from "@/lib/store/api";
 import { buildWhatsAppUrl } from "@/lib/store/whatsapp";
+import { formatPrice } from "@/lib/format";
 import {
   OCASIONES,
+  VITRINA_HERO,
   VITRINAS,
   destinoEditorial,
   miniatura,
   type EnlaceEditorial,
 } from "@/lib/store/home-content";
-import type { HeroSlide } from "@/types/hero-slide";
 import type { ProductWithCategory } from "@/types/product";
 import { AppImage } from "@/components/AppImage";
-import { HeroCarousel } from "@/components/store/HeroCarousel";
+import { BannerNavidad } from "@/components/store/BannerNavidad";
+import { HeroVitrina, type ItemVitrina } from "@/components/store/HeroVitrina";
 import { ProductCard } from "@/components/store/ProductCard";
 import { SeccionConfianza } from "@/components/store/SeccionConfianza";
 import { StoreEmpty, StoreError } from "@/components/store/StoreStates";
@@ -63,7 +65,6 @@ function EnlaceDestino({
 }
 
 export default function Home() {
-  const heroQuery = useApiData<HeroSlide[]>(() => storeApi.getHeroSlides(), []);
   const productsQuery = useApiData<ProductWithCategory[]>(() => storeApi.getProducts(), []);
 
   // GET /api/products devuelve los activos más recientes primero.
@@ -75,98 +76,69 @@ export default function Home() {
   const whatsappUrl = buildWhatsAppUrl("¡Hola! Quiero personalizar un regalo 🎁");
   const navidad = OCASIONES[0];
 
+  // Vitrina del hero: foto elegida + enlace y precio reales del producto (por nombre).
+  const vitrina: ItemVitrina[] = VITRINA_HERO.map((item) => {
+    const producto = products.find((p) => p.name === item.nombre);
+    return { ...item, href: producto ? `/tienda/${producto.id}` : "/tienda", precio: producto?.price ?? null };
+  });
+  const sinTildes = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const preciosNavidad = products
+    .filter((p) => navidad.claves.some((clave) => sinTildes(p.name).includes(clave)))
+    .map((p) => p.price);
+  const desdeNavidad = preciosNavidad.length ? formatPrice(Math.min(...preciosNavidad)) : null;
+
   return (
     <div className="w-full overflow-x-hidden bg-white">
-      {/* HERO: banner principal + banner de Navidad */}
+      {/* HERO: vitrina dinámica + banner de Navidad */}
       <section className="mx-auto grid w-full max-w-[1280px] gap-4 px-4 pt-4 sm:px-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:pt-6">
-        <div className="grid overflow-hidden rounded-[28px] bg-gradient-to-br from-[#FFE4EC] via-[#FFF2F5] to-white shadow-[0_10px_40px_-20px_rgba(160,28,70,0.35)] sm:min-h-[440px] sm:grid-cols-[1.3fr_1fr]">
-          {/* Texto sobre panel rosado con el lazo de marca de fondo */}
-          <div className="relative order-2 flex flex-col justify-center gap-4 overflow-hidden p-6 sm:order-1 sm:p-10">
-            <Image
-              src="/surprises.png"
-              alt=""
-              width={320}
-              height={320}
-              className="pointer-events-none absolute -bottom-16 -right-16 h-64 w-64 rotate-[-12deg] object-contain opacity-[0.07]"
-            />
-            <span className="relative w-fit rounded-full bg-[#A01C46] px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-white">
+        <div className="relative grid items-center gap-6 overflow-hidden rounded-[32px] bg-gradient-to-br from-[#FFE4EC] via-[#FFF2F5] to-white p-5 shadow-[0_10px_40px_-20px_rgba(160,28,70,0.35)] sm:p-10 lg:grid-cols-[1fr_1.15fr] lg:grid-rows-[auto_auto] lg:gap-x-6 lg:gap-y-0">
+          <div aria-hidden className="conf-flotar-lento pointer-events-none absolute -right-20 -top-20 size-72 rounded-full bg-[#F5BECC]/50 blur-3xl" />
+          <div aria-hidden className="conf-flotar pointer-events-none absolute -bottom-24 left-1/3 size-72 rounded-full bg-white/70 blur-3xl" />
+
+          {/* Texto */}
+          <div className="relative flex flex-col gap-4 lg:col-start-1 lg:row-start-1 lg:self-end">
+            <span className="w-fit rounded-full bg-[#A01C46] px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-white">
               Regalos personalizados · Lima
             </span>
-            <h1 className="relative font-display text-[34px] font-bold leading-[1.08] text-stone-900 sm:text-[42px] xl:text-[50px]">
+            <h1 className="font-display text-[34px] font-bold leading-[1.06] text-stone-900 sm:text-[44px] xl:text-[50px]">
               Regalos con <span className="italic text-[#C1375D]">SUS fotos</span>, hechos a mano
             </h1>
-            <p className="relative max-w-[440px] text-[15px] leading-relaxed text-stone-600 sm:text-base">
+            <p className="max-w-[440px] text-[15px] leading-relaxed text-stone-600 sm:text-base">
               Cuadros 3D con luces, calendarios y cajas sorpresa que no va a encontrar en ninguna otra tienda.
             </p>
-            <div className="relative flex w-full max-w-[360px] flex-col gap-3">
-              <Link
-                href="/tienda"
-                className="btn btn-primario"
-              >
-                Ver regalos
-                <ArrowRight size={17} />
-              </Link>
-              {whatsappUrl && (
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-secundario"
-                >
-                  <MessageCircle size={17} />
-                  Personalízalo por WhatsApp
-                </a>
-              )}
-            </div>
           </div>
 
-          {/* Fotos reales a todo color */}
-          <div className="relative order-1 h-72 sm:order-2 sm:h-auto">
-            <HeroCarousel slides={heroQuery.data ?? []} loading={heroQuery.loading} />
+          {/* Acción principal: ver todo el catálogo */}
+          <div className="relative flex w-full max-w-[420px] flex-col gap-3 lg:col-start-1 lg:row-start-2 lg:mt-6 lg:self-start">
+            <Link href="/tienda" className="btn btn-primario btn-xl btn-latido-rosa w-full gap-2 whitespace-normal px-4 text-center text-[15px] sm:px-8 sm:text-[17px]">
+              Ver todos los productos
+              {products.length > 0 && (
+                <span className="hidden rounded-full bg-white/25 px-2.5 py-0.5 text-sm font-bold min-[360px]:inline">{products.length}</span>
+              )}
+              <ArrowRight size={20} />
+            </Link>
+            {whatsappUrl && (
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center justify-center gap-1.5 text-sm font-semibold text-stone-600 transition-colors hover:text-[#1a9e50]"
+              >
+                <MessageCircle size={16} className="text-[#25D366]" />
+                o personalízalo por WhatsApp
+                <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
+              </a>
+            )}
           </div>
+          {/* Vitrina */}
+          <div className="relative lg:col-start-2 lg:row-span-2 lg:row-start-1">
+            <HeroVitrina items={vitrina} />
+          </div>
+
         </div>
 
         {/* Banner lateral de Navidad */}
-        <EnlaceDestino
-          destino={{ href: `/ocasion/${navidad.slug}`, externo: false }}
-          label="Ver regalos de Navidad"
-          className="group relative block h-48 overflow-hidden rounded-[28px] bg-rose-100 sm:h-56 lg:h-auto"
-        >
-          <AppImage
-            src={miniatura(navidad.imagen, 700, 900)}
-            alt="Cuadro 3D navideño con luces"
-            className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#5c0f2a]/85 via-[#5c0f2a]/25 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 flex flex-col gap-1.5 p-5 text-white sm:p-6">
-            <span className="font-display text-3xl font-semibold leading-tight sm:text-4xl">Navidad 2026 🎄</span>
-            <span className="text-sm text-white/90">Regalos con sus fotos y lucecitas</span>
-            <span className="mt-1 flex w-fit items-center gap-1.5 rounded-full bg-white px-4 py-1.5 text-xs font-semibold text-[#A01C46]">
-              Ver regalos de Navidad
-              <ArrowRight size={14} />
-            </span>
-          </div>
-        </EnlaceDestino>
-      </section>
-
-      {/* FRANJA DE CONFIANZA */}
-      <section className="mx-auto mt-4 grid w-full max-w-[1280px] grid-cols-2 gap-3 px-4 sm:px-6 lg:grid-cols-4">
-        {[
-          { Icono: Camera, texto: "Con SUS fotos" },
-          { Icono: HandHeart, texto: "Hecho a mano" },
-          { Icono: Truck, texto: "Envíos a todo Lima" },
-          { Icono: MessageCircle, texto: "Asesoría por WhatsApp" },
-        ].map(({ Icono, texto }) => (
-          <div
-            key={texto}
-            className="flex items-center gap-3 rounded-2xl border border-rose-100 bg-white px-4 py-3 shadow-sm"
-          >
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#FFE4EC] text-[#C1375D]">
-              <Icono size={18} />
-            </span>
-            <span className="text-[13px] font-semibold text-stone-800 sm:text-sm">{texto}</span>
-          </div>
-        ))}
+        <BannerNavidad href={`/ocasion/${navidad.slug}`} foto={navidad.imagen} desde={desdeNavidad} />
       </section>
 
       {/* OCASIONES */}

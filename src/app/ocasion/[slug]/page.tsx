@@ -141,45 +141,47 @@ export default async function OcasionPage({ params }: OcasionPageProps) {
           </section>
         )}
 
-        {/* Hecho a pedido */}
-        <section className="pt-12 sm:pt-16">
-          <h2 className="text-center font-display text-[28px] font-semibold text-stone-900 sm:text-4xl">
-            {hayProductos ? "¿Quieres otro diseño?" : "Hecho a pedido para ti"}
-          </h2>
-          <p className="mx-auto mt-2 max-w-[620px] text-center text-sm text-stone-500 sm:text-base">
-            Estos son regalos reales que hemos armado. Cuéntanos para quién es, mándanos sus fotos y lo
-            personalizamos contigo.
-          </p>
+        {/* Hecho a pedido: solo si la ocasión aún no tiene productos en la tienda */}
+        {!hayProductos && (
+          <section className="pt-12 sm:pt-16">
+            <h2 className="text-center font-display text-[28px] font-semibold text-stone-900 sm:text-4xl">
+              Hecho a pedido para ti
+            </h2>
+            <p className="mx-auto mt-2 max-w-[620px] text-center text-sm text-stone-500 sm:text-base">
+              Estos son regalos reales que hemos armado. Cuéntanos para quién es, mándanos sus fotos y lo
+              personalizamos contigo.
+            </p>
 
-          <div className={`mt-8 grid grid-cols-2 gap-3 sm:gap-4 ${columnas}`}>
-            {ocasion.galeria.map((foto, index) => (
-              <div
-                key={foto}
-                className={`overflow-hidden rounded-[20px] bg-rose-50 ${destacada && index === 0 ? "col-span-2 md:col-span-1 md:row-span-2" : "aspect-[4/5]"}`}
-              >
-                <AppImage
-                  src={miniatura(foto, destacada && index === 0 ? 900 : 600, destacada && index === 0 ? 1125 : 750)}
-                  alt={`${ocasion.nombre}: regalo personalizado ${index + 1}`}
-                  className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
-                />
-              </div>
-            ))}
-          </div>
-
-          {whatsappUrl && (
-            <div className="mt-8 flex justify-center">
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-whatsapp"
-              >
-                <MessageCircle size={18} className="fill-white" />
-                Pedir el mío por WhatsApp
-              </a>
+            <div className={`mt-8 grid grid-cols-2 gap-3 sm:gap-4 ${columnas}`}>
+              {ocasion.galeria.map((foto, index) => (
+                <div
+                  key={foto}
+                  className={`overflow-hidden rounded-[20px] bg-rose-50 ${destacada && index === 0 ? "col-span-2 md:col-span-1 md:row-span-2" : "aspect-[4/5]"}`}
+                >
+                  <AppImage
+                    src={miniatura(foto, destacada && index === 0 ? 900 : 600, destacada && index === 0 ? 1125 : 750)}
+                    alt={`${ocasion.nombre}: regalo personalizado ${index + 1}`}
+                    className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+                  />
+                </div>
+              ))}
             </div>
-          )}
-        </section>
+
+            {whatsappUrl && (
+              <div className="mt-8 flex justify-center">
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-whatsapp"
+                >
+                  <MessageCircle size={18} className="fill-white" />
+                  Pedir el mío por WhatsApp
+                </a>
+              </div>
+            )}
+          </section>
+        )}
 
         {/* Valor agregado */}
         <section className="grid gap-3 py-12 sm:grid-cols-3 sm:py-16">

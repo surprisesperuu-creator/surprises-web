@@ -195,6 +195,19 @@ export const VITRINAS: Vitrina[] = [
   },
 ];
 
+/**
+ * Vitrina del inicio: fotos donde el producto se ve completo (3:4, sin recorte).
+ * `nombre` debe coincidir con el producto en la tienda para enlazarlo con su precio.
+ */
+export const VITRINA_HERO = [
+  { nombre: "Cuadro 3D Cumpleaños", etiqueta: "Cumpleaños 🎂", foto: `${CLOUDINARY_UPLOAD}/v1795992996/surprises/products/p5qjjg5gqmzfg3eqv8pj.jpg` },
+  { nombre: "Box corderito premium", etiqueta: "Para ella 🌻", foto: `${CLOUDINARY_UPLOAD}/v1795993009/surprises/products/rtv3nddplztg9zqiskcv.jpg` },
+  { nombre: "Cuadro 3D con luces Corazón eterno", etiqueta: "Aniversario 💖", foto: `${CLOUDINARY_UPLOAD}/v1795992998/surprises/products/epczy1lkrc1ec1krk76m.jpg` },
+  { nombre: "Box spidernovio", etiqueta: "Para él 🕷️", foto: `${CLOUDINARY_UPLOAD}/v1795993004/surprises/products/khxh9zutfdejlmmiboo6.jpg` },
+  { nombre: "Box cumpleaños para ella", etiqueta: "Su cumpleaños 🎉", foto: `${CLOUDINARY_UPLOAD}/v1795993006/surprises/products/mgb1k0uzx8fypknuvzwe.jpg` },
+  { nombre: "Pack cuadro calendario 2027", etiqueta: "Año nuevo 📅", foto: `${CLOUDINARY_UPLOAD}/v1795992993/surprises/products/aozahf3o3gkrvdswb7go.jpg` },
+] as const;
+
 /** Redes oficiales (se usan como prueba pública de las cifras). */
 export const REDES = {
   tiktok: "https://www.tiktok.com/@surprises_peru",
