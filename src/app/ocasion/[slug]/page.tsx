@@ -9,6 +9,7 @@ import { OCASIONES, miniatura, ocasionPorSlug, productosDeOcasion } from "@/lib/
 import type { ProductWithCategory } from "@/types/product";
 import { AppImage } from "@/components/AppImage";
 import { ProductCard } from "@/components/store/ProductCard";
+import { OcasionIcono } from "@/components/store/OcasionIcono";
 
 export const dynamic = "force-dynamic";
 
@@ -88,7 +89,7 @@ export default async function OcasionPage({ params }: OcasionPageProps) {
           aria-label="Ocasiones"
           className="-mx-4 mt-4 flex snap-x gap-4 overflow-x-auto px-4 pb-3 pt-4 [scrollbar-width:none] sm:mx-0 sm:justify-center sm:gap-8 sm:px-0"
         >
-          {OCASIONES.map((otra) => {
+          {OCASIONES.map((otra, i) => {
             const activa = otra.slug === ocasion.slug;
             return (
               <Link
@@ -105,11 +106,7 @@ export default async function OcasionPage({ params }: OcasionPageProps) {
                   }`}
                 >
                   <span className="block size-[70px] overflow-hidden rounded-full border-[3px] border-white bg-rose-100 sm:size-[92px]">
-                    <AppImage
-                      src={miniatura(otra.imagen, 240, 240)}
-                      alt={otra.nombre}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
-                    />
+                    <OcasionIcono slug={otra.slug} indice={i} activa={activa} />
                   </span>
                 </span>
                 <span

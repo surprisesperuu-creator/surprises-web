@@ -20,6 +20,7 @@ import type { ProductWithCategory } from "@/types/product";
 import { AppImage } from "@/components/AppImage";
 import { BannerNavidad } from "@/components/store/BannerNavidad";
 import { HeroVitrina, type ItemVitrina } from "@/components/store/HeroVitrina";
+import { OcasionIcono } from "@/components/store/OcasionIcono";
 import { ProductCard } from "@/components/store/ProductCard";
 import { SeccionConfianza } from "@/components/store/SeccionConfianza";
 import { StoreEmpty, StoreError } from "@/components/store/StoreStates";
@@ -145,7 +146,7 @@ export default function Home() {
       <section id="ocasiones" className="mx-auto w-full max-w-[1280px] scroll-mt-40 px-4 pt-14 sm:px-6 sm:pt-16">
         <TituloSeccion etiqueta="Ocasiones" titulo="Regalos para cada ocasión" bajada="Elige para quién es y te mostramos ideas reales." />
         <div className="mt-8 grid grid-cols-3 justify-items-center gap-x-3 gap-y-6 sm:flex sm:justify-center sm:gap-8">
-          {OCASIONES.map((ocasion) => (
+          {OCASIONES.map((ocasion, i) => (
             <Link
               key={ocasion.slug}
               href={`/ocasion/${ocasion.slug}`}
@@ -153,11 +154,7 @@ export default function Home() {
             >
               <span className="block rounded-full bg-gradient-to-tr from-[#F5BECC] via-[#E64980] to-[#A01C46] p-[3px] transition-transform duration-300 group-hover:scale-105">
                 <span className="block size-[84px] overflow-hidden rounded-full border-[3px] border-white bg-rose-100 sm:size-[112px]">
-                  <AppImage
-                    src={miniatura(ocasion.imagen, 300, 300)}
-                    alt={ocasion.nombre}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
-                  />
+                  <OcasionIcono slug={ocasion.slug} indice={i} />
                 </span>
               </span>
               <span className="font-display text-[15px] font-semibold text-[#C1375D] sm:text-base">
