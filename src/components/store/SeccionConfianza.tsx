@@ -133,7 +133,7 @@ export function SeccionConfianza() {
             className="conf-oculto mt-4 font-display text-[32px] font-semibold leading-tight text-balance text-stone-900 sm:text-[48px]"
             style={d(120)}
           >
-            Miles de sorpresas entregadas en <span className="italic text-[#C1375D]">Lima</span> 💗
+            Miles de sorpresas entregadas en <span className="italic text-[#C1375D]">Lima y provincias</span> 💗
           </h2>
           <p className="conf-oculto mt-3 text-sm leading-relaxed text-stone-600 sm:text-base" style={d(220)}>
             Desde hace más de 5 años armamos regalos a mano, uno por uno. No nos creas solo a nosotros:

@@ -32,7 +32,7 @@ const FOTOS = {
 export const PROPUESTAS = [
   "Personalizado con SUS fotos 📸",
   "Hecho a mano, detalle por detalle 🤍",
-  "Envíos a todo Lima 🚚",
+  "Envíos a Lima y provincias 🚚",
   "Te asesoramos por WhatsApp 💬",
 ] as const;
 
@@ -223,7 +223,7 @@ export const REDES = {
 export const CONFIANZA = {
   cifras: [
     { clave: "regalos", valor: 10000, prefijo: "+", sufijo: "", etiqueta: "regalos entregados" },
-    { clave: "anios", valor: 5, prefijo: "+", sufijo: " años", etiqueta: "sorprendiendo en Lima" },
+    { clave: "anios", valor: 5, prefijo: "+", sufijo: " años", etiqueta: "sorprendiendo en Lima y provincias" },
     { clave: "seguidores", valor: 26, prefijo: "", sufijo: " mil", etiqueta: "seguidores en TikTok" },
     { clave: "megusta", valor: 375, prefijo: "+", sufijo: " mil", etiqueta: "me gusta en TikTok" },
   ],

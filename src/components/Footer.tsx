@@ -145,7 +145,7 @@ export default function Footer() {
                             <MapPin size={16} className="text-pink-300 shrink-0 mt-0.5" />
                             <span>
                                 Lima, Perú<br />
-                                Envíos a todo Lima
+                                Envíos a Lima y provincias
                             </span>
                         </li>
                     </ul>

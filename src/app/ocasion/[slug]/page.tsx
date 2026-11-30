@@ -185,7 +185,7 @@ export default async function OcasionPage({ params }: OcasionPageProps) {
           {[
             { Icono: Camera, titulo: "Con SUS fotos", texto: "Lo armamos con las fotos que nos mandes." },
             { Icono: HandHeart, titulo: "Hecho a mano", texto: "Detalle por detalle, ninguno sale igual." },
-            { Icono: Truck, titulo: "Envíos a todo Lima", texto: "Coordinamos la entrega por WhatsApp." },
+            { Icono: Truck, titulo: "Envíos a Lima y provincias", texto: "Coordinamos la entrega por WhatsApp." },
           ].map(({ Icono, titulo, texto }) => (
             <div key={titulo} className="flex items-center gap-4 rounded-[20px] bg-[#FFF2F5] p-4">
               <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-white text-[#C1375D]">

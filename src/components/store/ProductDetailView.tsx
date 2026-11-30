@@ -108,7 +108,7 @@ export function ProductDetailView({ product, related }: ProductDetailViewProps) 
             <div className="mt-4 grid grid-cols-2 gap-3 text-xs text-stone-600">
               <div className="flex items-center gap-2 rounded-2xl border border-stone-200/80 bg-white px-3 py-2.5">
                 <Truck className="size-4 shrink-0 text-[#C1375D]" />
-                Envíos a todo Lima
+                Envíos a Lima y provincias
               </div>
               <div className="flex items-center gap-2 rounded-2xl border border-stone-200/80 bg-white px-3 py-2.5">
                 <HandCoins className="size-4 shrink-0 text-[#C1375D]" />

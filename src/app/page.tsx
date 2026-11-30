@@ -99,7 +99,7 @@ export default function Home() {
           {/* Texto */}
           <div className="relative flex flex-col gap-4 lg:col-start-1 lg:row-start-1 lg:self-end">
             <span className="w-fit rounded-full bg-[#A01C46] px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-white">
-              Regalos personalizados · Lima
+              Regalos personalizados · Lima y provincias
             </span>
             <h1 className="font-display text-[34px] font-bold leading-[1.06] text-stone-900 sm:text-[44px] xl:text-[50px]">
               Regalos con <span className="italic text-[#C1375D]">SUS fotos</span>, hechos a mano
