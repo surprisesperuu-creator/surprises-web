@@ -113,7 +113,7 @@ export function SeccionConfianza() {
   return (
     <section
       ref={ref}
-      className={`relative mt-16 w-full overflow-hidden bg-gradient-to-b from-white via-[#FFF7F9] to-[#FFF2F5] py-14 sm:mt-20 sm:py-20 ${
+      className={`relative mt-2 w-full overflow-hidden bg-gradient-to-b from-white via-[#FFF7F9] to-[#FFF2F5] pb-14 pt-10 sm:mt-4 sm:pb-20 sm:pt-12 ${
         visible ? "conf-visible" : ""
       }`}
     >
