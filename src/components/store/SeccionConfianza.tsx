@@ -148,7 +148,7 @@ export function SeccionConfianza() {
           <div aria-hidden className="pointer-events-none absolute -right-20 -top-24 size-72 rounded-full bg-white/10 blur-2xl" />
           <div aria-hidden className="pointer-events-none absolute -bottom-28 -left-16 size-72 rounded-full bg-[#F5BECC]/20 blur-3xl" />
 
-          <div className="relative grid items-center gap-12 lg:grid-cols-[1fr_auto] lg:gap-16">
+          <div className="relative grid items-center gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-10">
             <div>
               <dl className="grid grid-cols-2 gap-x-4 gap-y-8">
                 {CONFIANZA.cifras.map((c, i) => {
@@ -162,7 +162,7 @@ export function SeccionConfianza() {
                       <span className="flex size-11 items-center justify-center rounded-full bg-white/15 ring-1 ring-white/25">
                         <Icono size={20} />
                       </span>
-                      <dd className="font-display text-[34px] font-bold leading-none sm:text-5xl">
+                      <dd className="font-display text-[34px] font-bold leading-none sm:text-[44px] xl:text-5xl">
                         <Contador valor={c.valor} prefijo={c.prefijo} sufijo={c.sufijo} activo={visible} />
                       </dd>
                       <dt className="text-xs font-medium text-white/80 sm:text-sm">{c.etiqueta}</dt>
@@ -195,31 +195,6 @@ export function SeccionConfianza() {
                   )}
                 </div>
               </div>
-
-              {/* Prueba pública */}
-              <div
-                className="conf-oculto mt-8 flex flex-col items-center gap-4 border-t border-white/15 pt-7 text-center lg:items-start lg:text-left"
-                style={d(1050)}
-              >
-                <p className="flex items-start gap-2 text-sm text-white/90">
-                  <PlayCircle size={18} className="mt-0.5 hidden shrink-0 sm:block" />
-                  <span>
-                    Nuestro video más visto supera las{" "}
-                    <strong className="font-semibold text-white">{CONFIANZA.videoMasVisto} reproducciones</strong>.
-                    <span className="block text-xs text-white/65">
-                      Captura real de nuestro TikTok @surprises_peru, {CONFIANZA.fechaCifras}.
-                    </span>
-                  </span>
-                </p>
-                <div className="grid w-full grid-cols-2 gap-3 sm:flex sm:w-auto">
-                  <a href={REDES.tiktok} target="_blank" rel="noopener noreferrer" className="btn btn-claro btn-sm">
-                    Ver en TikTok
-                  </a>
-                  <a href={REDES.instagram} target="_blank" rel="noopener noreferrer" className="btn btn-vidrio btn-sm">
-                    Ver en Instagram
-                  </a>
-                </div>
-              </div>
             </div>
 
             {/* Celular con la captura real del perfil */}
@@ -228,7 +203,7 @@ export function SeccionConfianza() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Ver el perfil de Surprises en TikTok"
-              className="conf-oculto group relative mx-auto mb-6 mt-4 block w-[250px] sm:w-[290px] lg:my-0 lg:mr-8"
+              className="conf-oculto group relative mx-auto mb-8 mt-6 block w-[260px] sm:w-[300px] lg:my-2 lg:w-[330px]"
               style={d(500)}
             >
               {/* Corazones que suben */}
@@ -254,7 +229,7 @@ export function SeccionConfianza() {
                       alt="Perfil de TikTok de Surprises Perú: 26.3K seguidores y 375.8K me gusta, con videos de 855.9K y 746.6K vistas"
                       width={1170}
                       height={1557}
-                      sizes="290px"
+                      sizes="330px"
                       className="h-auto w-full"
                     />
                   </div>
@@ -282,12 +257,6 @@ export function SeccionConfianza() {
                     <strong className="block font-display text-lg">855 mil</strong>
                     <span className="text-[11px] text-stone-500">vistas en 1 video</span>
                   </span>
-                </span>
-              </span>
-              <span className="conf-pop absolute -bottom-6 -left-3 z-10 lg:-left-8 lg:bottom-[4%]" style={d(1600)}>
-                <span className="flex items-center gap-1.5 rounded-full bg-[#ff3b6b] px-3 py-1.5 text-xs font-bold text-white shadow-lg">
-                  <Heart size={13} fill="#fff" />
-                  +375 mil me gusta
                 </span>
               </span>
             </a>
