@@ -1,11 +1,8 @@
 "use client";
 
-/* eslint-disable @next/next/no-img-element -- foto de Cloudinary ya optimizada con miniatura() */
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import { ArrowRight, Sparkles } from "lucide-react";
-
-import { miniatura } from "@/lib/store/home-content";
 
 const COPOS = Array.from({ length: 14 }, (_, i) => ({
   left: `${(i * 37) % 100}%`,
@@ -25,8 +22,8 @@ function diasParaNavidad(): number | null {
   return dias >= 0 ? dias : null;
 }
 
-/** Banner lateral de Navidad: foto completa del cuadro, nieve, destellos y cuenta regresiva. */
-export function BannerNavidad({ href, foto, desde }: { href: string; foto: string; desde: string | null }) {
+/** Banner lateral de Navidad: video corto del cuadro encendiéndose, nieve, destellos y cuenta regresiva. */
+export function BannerNavidad({ href, desde }: { href: string; desde: string | null }) {
   // En el servidor no se muestra (evita desfase de fecha al hidratar); en el navegador, el día de Lima.
   const dias = useSyncExternalStore(sinSuscripcion, diasParaNavidad, () => null);
 
@@ -48,8 +45,8 @@ export function BannerNavidad({ href, foto, desde }: { href: string; foto: strin
       </span>
 
       <div className="relative flex items-start justify-between gap-2">
-        <span className="font-display text-[30px] font-bold leading-none sm:text-4xl">
-          Navidad <span className="italic text-[#FFD6E0]">2026</span> 🎄
+        <span className="font-display text-[30px] font-bold leading-tight sm:text-[32px] xl:text-[34px]">
+          Navidad <span className="whitespace-nowrap"><span className="italic text-[#FFD6E0]">2026</span>&nbsp;🎄</span>
         </span>
         {dias !== null && (
           <span className="shrink-0 rounded-2xl bg-white/15 px-3 py-1.5 text-center leading-tight ring-1 ring-white/30 backdrop-blur">
@@ -61,12 +58,19 @@ export function BannerNavidad({ href, foto, desde }: { href: string; foto: strin
       <p className="relative mt-2 text-sm text-white/85">Regalos con sus fotos y lucecitas que se encienden ✨</p>
 
       {/* Cuadro completo, flotando, con destellos */}
-      <div className="relative mx-auto mt-5 w-[72%] max-w-[260px] flex-1">
+      <div className="relative mx-auto mt-5 w-[74%] max-w-[270px] flex-1">
         <div className="nav-flotar relative overflow-hidden rounded-[18px] bg-white p-1.5 shadow-[0_25px_45px_-15px_rgba(0,0,0,0.6)] transition-transform duration-500 group-hover:rotate-[-2deg] group-hover:scale-[1.04]">
-          <img
-            src={miniatura(foto, 520, 700)}
-            alt="Cuadro 3D navideño con luces y fotos"
-            className="aspect-[26/35] w-full rounded-[13px] object-cover"
+          {/* Video corto: el cuadro gira y se encienden sus luces (del video viral de la tienda) */}
+          <video
+            src="/videos/navidad-cuadro.mp4"
+            poster="/videos/navidad-cuadro.jpg"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            aria-label="Cuadro 3D navideño girando y encendiendo sus luces"
+            className="aspect-[3/4] w-full rounded-[13px] bg-stone-200 object-cover"
           />
         </div>
         <Sparkles className="nav-brillo absolute -right-3 -top-3 text-[#FFE08A]" size={26} />

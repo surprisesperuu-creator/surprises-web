@@ -138,7 +138,7 @@ export default function Home() {
         </div>
 
         {/* Banner lateral de Navidad */}
-        <BannerNavidad href={`/ocasion/${navidad.slug}`} foto={navidad.imagen} desde={desdeNavidad} />
+        <BannerNavidad href={`/ocasion/${navidad.slug}`} desde={desdeNavidad} />
       </section>
 
       {/* OCASIONES */}
