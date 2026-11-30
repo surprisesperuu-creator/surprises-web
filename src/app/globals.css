@@ -496,3 +496,13 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .oc-balanceo, .oc-latir, .oc-flotar, .oc-saltar, .oc-girar, .oc-avanzar, .oc-destello { animation: none; }
 }
+
+/* ===== Compra segura y banda de WhatsApp ===== */
+@keyframes sello-girar { to { transform: rotate(360deg); } }
+.sello-girar { animation: sello-girar 22s linear infinite; }
+@keyframes chat-entra { from { opacity: 0; transform: translateY(8px) scale(0.96); } to { opacity: 1; transform: none; } }
+.chat-burbuja { opacity: 0; animation: chat-entra 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+@media (prefers-reduced-motion: reduce) {
+  .sello-girar { animation: none; }
+  .chat-burbuja { opacity: 1; animation: none; }
+}

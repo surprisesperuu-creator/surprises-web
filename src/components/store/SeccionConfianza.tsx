@@ -8,6 +8,7 @@ import {
   Heart,
   MessageCircle,
   PlayCircle,
+  ShieldCheck,
   Smartphone,
   Sparkles,
   Users,
@@ -263,35 +264,65 @@ export function SeccionConfianza() {
           </div>
         </div>
 
-        {/* Garantías */}
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
-          {CONFIANZA.garantias.map((g, i) => {
-            const Icono = ICONO_GARANTIA[g.clave];
-            const destacado = i === 0;
-            return (
-              <div
-                key={g.clave}
-                className={`conf-oculto group flex items-center gap-4 rounded-[24px] border p-5 hover:-translate-y-1 hover:shadow-lg ${
-                  destacado
-                    ? "border-[#C1375D]/30 bg-white shadow-md shadow-[#C1375D]/10"
-                    : "border-rose-100 bg-white/80 shadow-sm"
-                }`}
-                style={d(500 + i * 140)}
-              >
-                <span
-                  className={`flex size-14 shrink-0 items-center justify-center rounded-2xl transition-transform duration-300 group-hover:scale-110 ${
-                    destacado ? "conf-pulso bg-[#C1375D] text-white" : "bg-rose-100 text-[#C1375D]"
-                  }`}
-                >
-                  <Icono size={26} />
+        {/* Compra segura: sello de marca + garantías */}
+        <div
+          className="conf-oculto relative mt-8 overflow-hidden rounded-[28px] bg-white p-6 shadow-[0_18px_50px_-30px_rgba(122,23,52,0.45)] ring-1 ring-[#C1375D]/15 sm:p-8"
+          style={d(500)}
+        >
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#F5BECC] via-[#C1375D] to-[#7A1734]" />
+          <div className="grid items-center gap-8 lg:grid-cols-[auto_1fr] lg:gap-10">
+            {/* Sello */}
+            <div className="mx-auto flex flex-col items-center gap-3 lg:mx-0">
+              <div className="relative size-[132px]">
+                <svg viewBox="0 0 132 132" aria-hidden className="sello-girar absolute inset-0 size-full">
+                  <defs>
+                    <path id="sello-circulo" d="M66,66 m-52,0 a52,52 0 1,1 104,0 a52,52 0 1,1 -104,0" />
+                  </defs>
+                  <text className="fill-[#A01C46] text-[10.5px] font-semibold uppercase tracking-[0.32em]">
+                    <textPath href="#sello-circulo">Compra segura · Surprises Perú ·</textPath>
+                  </text>
+                </svg>
+                <span className="absolute inset-[22px] flex items-center justify-center rounded-full bg-gradient-to-br from-[#C1375D] to-[#7A1734] text-white shadow-lg shadow-[#7A1734]/30 ring-4 ring-[#FFE4EC]">
+                  <ShieldCheck size={36} strokeWidth={1.8} />
                 </span>
-                <div>
-                  <h3 className="font-display text-lg font-semibold text-stone-900">{g.titulo}</h3>
-                  <p className="text-xs leading-relaxed text-stone-600 sm:text-sm">{g.texto}</p>
-                </div>
               </div>
-            );
-          })}
+              <p className="text-center font-display text-lg font-semibold leading-tight text-stone-900">
+                Compra con
+                <br />
+                total tranquilidad
+              </p>
+            </div>
+
+            {/* Garantías */}
+            <dl className="grid gap-6 md:grid-cols-3 md:gap-0 md:divide-x md:divide-[#C1375D]/15">
+              {CONFIANZA.garantias.map((g) => {
+                const Icono = ICONO_GARANTIA[g.clave];
+                return (
+                  <div key={g.clave} className="group flex gap-4 md:flex-col md:gap-3 md:px-6 md:first:pl-0 md:last:pr-0">
+                    <span className="flex size-12 shrink-0 items-center justify-center rounded-full border border-[#C1375D]/25 bg-[#FFF2F5] text-[#C1375D] transition-colors duration-300 group-hover:border-[#C1375D] group-hover:bg-[#C1375D] group-hover:text-white">
+                      <Icono size={22} strokeWidth={1.8} />
+                    </span>
+                    <div>
+                      <dt className="font-display text-[17px] font-semibold text-stone-900">{g.titulo}</dt>
+                      <dd className="mt-1 text-sm leading-relaxed text-stone-600">{g.texto}</dd>
+                      {g.clave === "pagos" && (
+                        <div className="mt-3 flex flex-wrap gap-1.5">
+                          {["Yape", "Plin", "Transferencia", "Contraentrega"].map((m) => (
+                            <span
+                              key={m}
+                              className="rounded-md border border-[#C1375D]/20 bg-white px-2 py-0.5 text-[11px] font-semibold text-[#A01C46]"
+                            >
+                              {m}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </dl>
+          </div>
         </div>
       </div>
     </section>

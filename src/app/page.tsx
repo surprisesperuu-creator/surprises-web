@@ -240,23 +240,64 @@ export default function Home() {
 
       {/* BANDA WHATSAPP */}
       {whatsappUrl && (
-        <section className="w-full bg-[#FFF2F5] px-4 pb-14 sm:px-6">
-          <div className="mx-auto flex w-full max-w-[1280px] flex-col items-start gap-5 rounded-[28px] bg-[#C1375D] p-7 text-white sm:flex-row sm:items-center sm:justify-between sm:p-10">
-            <div>
-              <h2 className="font-display text-[28px] font-semibold sm:text-4xl">¿Tienes una idea en mente?</h2>
-              <p className="mt-1 text-sm text-white/85 sm:text-base">
-                Cuéntanos qué quieres regalar y lo personalizamos contigo.
+        <section className="w-full bg-[#FFF2F5] px-4 pb-16 sm:px-6">
+          <div className="relative mx-auto grid w-full max-w-[1280px] items-center gap-8 overflow-hidden rounded-[32px] bg-[linear-gradient(125deg,#7A1734_0%,#A01C46_45%,#C1375D_100%)] p-7 text-white shadow-[0_25px_60px_-30px_rgba(122,23,52,0.8)] sm:p-12 lg:grid-cols-[1.2fr_1fr]">
+            <Image
+              src="/surprises.png"
+              alt=""
+              width={420}
+              height={420}
+              className="pointer-events-none absolute -bottom-24 -left-16 h-80 w-80 rotate-[-14deg] object-contain opacity-[0.08] brightness-0 invert"
+            />
+            <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 size-80 rounded-full bg-white/10 blur-3xl" />
+
+            <div className="relative">
+              <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] ring-1 ring-white/25">
+                <span className="size-1.5 rounded-full bg-[#25D366]" />
+                Diseño a tu medida
+              </span>
+              <h2 className="mt-4 font-display text-[30px] font-semibold leading-tight sm:text-[44px]">
+                ¿Tienes una idea <span className="italic text-[#FFD6E0]">en mente?</span>
+              </h2>
+              <p className="mt-3 max-w-[480px] text-sm leading-relaxed text-white/85 sm:text-base">
+                Cuéntanos para quién es, mándanos sus fotos y lo personalizamos contigo, paso a paso, hasta que quede perfecto.
               </p>
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp btn-latido px-7">
+                  <MessageCircle size={19} />
+                  Escríbenos por WhatsApp
+                </a>
+                <Link href="/tienda" className="btn btn-vidrio">
+                  Ver catálogo
+                  <ArrowRight size={17} />
+                </Link>
+              </div>
             </div>
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-claro shrink-0"
-            >
-              <MessageCircle size={18} />
-              Escríbenos por WhatsApp
-            </a>
+
+            {/* Vista previa de chat (ejemplo) */}
+            <div className="relative mx-auto hidden w-full max-w-[380px] rounded-[26px] bg-white/95 p-4 text-stone-800 shadow-2xl ring-1 ring-white/40 sm:block">
+              <div className="flex items-center gap-3 border-b border-stone-100 pb-3">
+                <span className="relative flex size-10 items-center justify-center rounded-full bg-[#FFF2F5] ring-1 ring-rose-100">
+                  <Image src="/surprises.png" alt="" width={34} height={34} className="size-8 object-contain" />
+                  <span className="absolute -bottom-0.5 -right-0.5 size-3 rounded-full bg-[#25D366] ring-2 ring-white" />
+                </span>
+                <div className="leading-tight">
+                  <p className="text-sm font-semibold">Surprises Perú</p>
+                  <p className="text-[11px] text-stone-500">Así de fácil es pedir</p>
+                </div>
+              </div>
+              <div className="mt-3 flex flex-col gap-2 text-[13px] leading-snug">
+                <p className="chat-burbuja ml-auto max-w-[80%] rounded-2xl rounded-br-md bg-[#DCF8C6] px-3 py-2" style={{ animationDelay: "0.2s" }}>
+                  Hola 👋 Quiero un cuadro con fotos para el aniversario de mi pareja 💕
+                </p>
+                <p className="chat-burbuja max-w-[85%] rounded-2xl rounded-bl-md bg-[#FFF2F5] px-3 py-2" style={{ animationDelay: "1.1s" }}>
+                  ¡Qué lindo! 🥰 Mándanos sus fotos y la fecha, y te mostramos el diseño antes de armarlo.
+                </p>
+                <p className="chat-burbuja ml-auto max-w-[60%] rounded-2xl rounded-br-md bg-[#DCF8C6] px-3 py-2" style={{ animationDelay: "2s" }}>
+                  ¡Perfecto! 📸✨
+                </p>
+              </div>
+            </div>
           </div>
         </section>
       )}
