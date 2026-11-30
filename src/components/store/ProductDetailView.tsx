@@ -158,11 +158,7 @@ export function ProductDetailView({ product, related }: ProductDetailViewProps) 
               <button
                 type="button"
                 onClick={handleAddToCart}
-                className={`flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-full px-7 py-3 text-sm font-semibold text-white shadow-lg transition-all active:scale-95 ${
-                  added
-                    ? "bg-emerald-600 shadow-emerald-600/25"
-                    : "bg-[#C1375D] shadow-[#C1375D]/25 hover:bg-[#7A1734]"
-                }`}
+                className={`btn flex-1 ${added ? "btn-exito" : "btn-primario"}`}
               >
                 {added ? (
                   <>
@@ -183,7 +179,7 @@ export function ProductDetailView({ product, related }: ProductDetailViewProps) 
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 rounded-full border border-[#25D366]/50 bg-[#25D366]/10 px-7 py-3 text-sm font-semibold text-emerald-900 transition-all hover:bg-[#25D366]/20 active:scale-95"
+                className="btn btn-whatsapp-suave"
               >
                 <MessageCircle className="size-4" />
                 Consultar por WhatsApp

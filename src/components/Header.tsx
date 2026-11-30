@@ -242,7 +242,7 @@ export default function Header() {
                                 href={whatsappUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="hidden items-center gap-2 rounded-full bg-[#25D366] px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#1fb457] lg:flex"
+                                className="btn btn-whatsapp btn-sm hidden lg:inline-flex"
                             >
                                 <MessageCircle size={17} className="fill-white" />
                                 Pedir por WhatsApp
@@ -291,7 +291,7 @@ export default function Header() {
                             href={whatsappUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex shrink-0 items-center gap-1.5 rounded-full bg-white px-4 py-1.5 text-sm font-bold text-[#A01C46] shadow-md transition-transform hover:scale-[1.04]"
+                            className="btn btn-claro btn-xs shrink-0"
                         >
                             <Sparkles size={16} />
                             Personaliza tu regalo

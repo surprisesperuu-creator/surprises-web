@@ -172,7 +172,7 @@ export default async function OcasionPage({ params }: OcasionPageProps) {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 rounded-full bg-[#25D366] px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#25D366]/25 transition-transform hover:scale-[1.03] active:scale-95"
+                className="btn btn-whatsapp"
               >
                 <MessageCircle size={18} className="fill-white" />
                 Pedir el mío por WhatsApp
@@ -203,7 +203,7 @@ export default async function OcasionPage({ params }: OcasionPageProps) {
         <div className="flex justify-center pb-14">
           <Link
             href="/tienda"
-            className="flex items-center gap-2 rounded-full border-2 border-[#C1375D] px-8 py-2.5 text-sm font-semibold text-[#C1375D] transition-colors hover:bg-[#C1375D] hover:text-white"
+            className="btn btn-secundario"
           >
             Ver todos los regalos
             <ArrowRight size={16} />

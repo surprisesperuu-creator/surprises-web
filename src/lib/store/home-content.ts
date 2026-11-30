@@ -195,29 +195,45 @@ export const VITRINAS: Vitrina[] = [
   },
 ];
 
-/** Lo que nos diferencia (se muestra con íconos en el Home). */
-export const VALORES = [
-  {
-    clave: "fotos",
-    titulo: "Con SUS fotos",
-    texto: "Cada regalo lleva las fotos, nombres y fechas que nos mandes.",
-  },
-  {
-    clave: "mano",
-    titulo: "Hecho a mano",
-    texto: "Lo armamos detalle por detalle: ninguno sale igual a otro.",
-  },
-  {
-    clave: "mensaje",
-    titulo: "Con tu mensaje",
-    texto: "Una tarjeta con lo que le quieras decir, lista para emocionar.",
-  },
-  {
-    clave: "envio",
-    titulo: "Envíos a todo Lima",
-    texto: "Coordinamos contigo la entrega por WhatsApp.",
-  },
-] as const;
+/** Redes oficiales (se usan como prueba pública de las cifras). */
+export const REDES = {
+  tiktok: "https://www.tiktok.com/@surprises_peru",
+  instagram: "https://www.instagram.com/surprises_peru",
+} as const;
+
+/**
+ * Sección de confianza del Home.
+ * - `regalos` y `anios`: dato de la tienda.
+ * - Cifras de TikTok: públicas en @surprises_peru (revisadas el 30 nov 2026).
+ *   Actualízalas cuando crezcan.
+ */
+export const CONFIANZA = {
+  cifras: [
+    { clave: "regalos", valor: 10000, prefijo: "+", sufijo: "", etiqueta: "regalos entregados" },
+    { clave: "anios", valor: 5, prefijo: "+", sufijo: " años", etiqueta: "sorprendiendo en Lima" },
+    { clave: "seguidores", valor: 26, prefijo: "", sufijo: " mil", etiqueta: "seguidores en TikTok" },
+    { clave: "megusta", valor: 375, prefijo: "+", sufijo: " mil", etiqueta: "me gusta en TikTok" },
+  ],
+  videoMasVisto: "855 mil",
+  fechaCifras: "noviembre 2026",
+  garantias: [
+    {
+      clave: "contraentrega",
+      titulo: "Pago contraentrega en Lima",
+      texto: "Pagas cuando recibes tu regalo en la puerta. Sin riesgos.",
+    },
+    {
+      clave: "pagos",
+      titulo: "Yape, Plin o transferencia",
+      texto: "Elige cómo pagar, como te sea más fácil.",
+    },
+    {
+      clave: "whatsapp",
+      titulo: "Te acompañamos por WhatsApp",
+      texto: "Una persona real coordina cada detalle contigo.",
+    },
+  ],
+} as const;
 
 function normalizar(texto: string): string {
   return texto

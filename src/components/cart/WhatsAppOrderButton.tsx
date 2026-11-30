@@ -15,7 +15,7 @@ export function WhatsAppOrderButton() {
   const url = buildWhatsAppUrl(buildWhatsAppMessage(items));
 
   const classes =
-    "flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] py-3.5 text-sm font-semibold text-white shadow-md shadow-emerald-900/20 transition-all hover:bg-[#1fb457] active:scale-[0.99]";
+    "btn btn-whatsapp w-full";
 
   if (!url) {
     return (

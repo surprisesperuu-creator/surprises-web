@@ -23,7 +23,7 @@ export function CartEmptyState({ onExplore }: { onExplore?: () => void }) {
       <Link
         href="/tienda"
         onClick={onExplore}
-        className="mt-2 rounded-full bg-[#C1375D] px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-[#C1375D]/25 transition-colors hover:bg-[#7A1734]"
+        className="btn btn-primario mt-2"
       >
         Explorar tienda
       </Link>

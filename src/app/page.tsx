@@ -2,22 +2,13 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowRight,
-  Camera,
-  HandHeart,
-  Mail,
-  MessageCircle,
-  Truck,
-  type LucideIcon,
-} from "lucide-react";
+import { ArrowRight, Camera, HandHeart, MessageCircle, Truck } from "lucide-react";
 
 import { useApiData } from "@/lib/api/use-api-data";
 import { storeApi } from "@/lib/store/api";
 import { buildWhatsAppUrl } from "@/lib/store/whatsapp";
 import {
   OCASIONES,
-  VALORES,
   VITRINAS,
   destinoEditorial,
   miniatura,
@@ -28,14 +19,8 @@ import type { ProductWithCategory } from "@/types/product";
 import { AppImage } from "@/components/AppImage";
 import { HeroCarousel } from "@/components/store/HeroCarousel";
 import { ProductCard } from "@/components/store/ProductCard";
+import { SeccionConfianza } from "@/components/store/SeccionConfianza";
 import { StoreEmpty, StoreError } from "@/components/store/StoreStates";
-
-const ICONOS_VALOR: Record<(typeof VALORES)[number]["clave"], LucideIcon> = {
-  fotos: Camera,
-  mano: HandHeart,
-  mensaje: Mail,
-  envio: Truck,
-};
 
 /** Título de sección: etiqueta con el lazo del logo, título y bajada. */
 function TituloSeccion({ etiqueta, titulo, bajada }: { etiqueta: string; titulo: string; bajada?: string }) {
@@ -116,7 +101,7 @@ export default function Home() {
             <div className="relative flex w-full max-w-[360px] flex-col gap-3">
               <Link
                 href="/tienda"
-                className="flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#C1375D] px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#C1375D]/30 transition-all hover:bg-[#7A1734] active:scale-95"
+                className="btn btn-primario"
               >
                 Ver regalos
                 <ArrowRight size={17} />
@@ -126,7 +111,7 @@ export default function Home() {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 whitespace-nowrap rounded-full border-2 border-[#C1375D] bg-white px-7 py-3 text-sm font-semibold text-[#C1375D] transition-all hover:bg-rose-50 active:scale-95"
+                  className="btn btn-secundario"
                 >
                   <MessageCircle size={17} />
                   Personalízalo por WhatsApp
@@ -247,7 +232,7 @@ export default function Home() {
         <div className="mt-8 flex justify-center">
           <Link
             href="/tienda"
-            className="rounded-full border-2 border-[#C1375D] px-8 py-2.5 text-sm font-semibold text-[#C1375D] transition-colors hover:bg-[#C1375D] hover:text-white"
+            className="btn btn-secundario"
           >
             Ver toda la colección
           </Link>
@@ -281,52 +266,8 @@ export default function Home() {
         ))}
       </section>
 
-      {/* VALOR AGREGADO */}
-      <section className="mt-16 w-full bg-gradient-to-b from-white to-[#FFF2F5] py-14 sm:mt-20 sm:py-16">
-        <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6">
-          <TituloSeccion
-            etiqueta="Nuestro valor agregado"
-            titulo="Lo que nos hace diferentes"
-            bajada="No vendemos regalos de catálogo: cada uno se arma para una sola persona."
-          />
-          <div className="mt-10 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
-            {VALORES.map((valor) => {
-              const Icono = ICONOS_VALOR[valor.clave];
-              return (
-                <div
-                  key={valor.clave}
-                  className="flex flex-col items-center gap-3 rounded-[24px] border border-rose-100 bg-white p-5 text-center shadow-sm sm:p-7"
-                >
-                  <span className="flex size-14 items-center justify-center rounded-full bg-rose-100 text-[#C1375D]">
-                    <Icono size={26} />
-                  </span>
-                  <h3 className="font-display text-lg font-semibold text-stone-900 sm:text-xl">{valor.titulo}</h3>
-                  <p className="text-xs leading-relaxed text-stone-600 sm:text-sm">{valor.texto}</p>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* Así de fácil */}
-          <div className="mt-14 grid gap-4 md:grid-cols-3">
-            {[
-              ["1", "Elige tu regalo", "Mira los modelos y agrégalo al carrito."],
-              ["2", "Mándanos sus fotos", "Por WhatsApp nos pasas las fotos, nombres y tu mensaje."],
-              ["3", "Lo armamos y lo enviamos", "Lo hacemos a mano y coordinamos la entrega en Lima."],
-            ].map(([numero, titulo, texto]) => (
-              <div key={numero} className="flex items-center gap-4 rounded-[20px] bg-white/70 p-4">
-                <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-[#C1375D] font-display text-xl font-bold text-white">
-                  {numero}
-                </span>
-                <div>
-                  <h3 className="text-sm font-semibold text-stone-900 sm:text-base">{titulo}</h3>
-                  <p className="text-xs text-stone-600 sm:text-sm">{texto}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* CONFIANZA: cifras, prueba en redes y garantías */}
+      <SeccionConfianza />
 
       {/* BANDA WHATSAPP */}
       {whatsappUrl && (
@@ -342,7 +283,7 @@ export default function Home() {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex shrink-0 items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-[#C1375D] shadow-lg transition-transform hover:scale-[1.03] active:scale-95"
+              className="btn btn-claro shrink-0"
             >
               <MessageCircle size={18} />
               Escríbenos por WhatsApp

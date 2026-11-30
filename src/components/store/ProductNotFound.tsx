@@ -16,7 +16,7 @@ export function ProductNotFound() {
       </p>
       <Link
         href="/tienda"
-        className="mt-2 rounded-full bg-[#C1375D] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-[#C1375D]/25 transition-colors hover:bg-[#7A1734]"
+        className="btn btn-primario mt-2"
       >
         Ver todos los productos
       </Link>

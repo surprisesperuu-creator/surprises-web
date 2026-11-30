@@ -43,7 +43,7 @@ export function StoreError({
       {message && <p className="max-w-md text-sm text-stone-600">{message}</p>}
       <Link
         href={retryHref}
-        className="mt-2 inline-flex items-center gap-2 rounded-full bg-[#C1375D] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-[#C1375D]/25 transition-colors hover:bg-[#7A1734]"
+        className="btn btn-primario mt-2"
       >
         <RefreshCw className="size-4" />
         Reintentar

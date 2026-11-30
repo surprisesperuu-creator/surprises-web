@@ -113,7 +113,7 @@ export function ProductCard({ product, delay = 0 }: ProductCardProps) {
           <button
             type="button"
             onClick={handleBuyNow}
-            className="w-full cursor-pointer rounded-full bg-[#C1375D] px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-[#C1375D]/20 transition-all hover:bg-[#7A1734] active:scale-[0.97]"
+            className="btn btn-primario btn-sm w-full"
           >
             Comprar ahora
           </button>
