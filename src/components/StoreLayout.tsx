@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CarritoSidebar from "@/components/CarritoSidebar";
+import { AvisoPreventa } from "@/components/store/AvisoPreventa";
 import { ScrollAnimationInitializer } from "@/components/ScrollAnimationInitializer";
 
 /**
@@ -30,6 +31,7 @@ export function StoreLayout({ children }: { children: ReactNode }) {
       <main>{children}</main>
       <Footer />
       <CarritoSidebar />
+      <AvisoPreventa />
     </>
   );
 }

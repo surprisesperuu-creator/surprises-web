@@ -506,3 +506,71 @@ body {
   .sello-girar { animation: none; }
   .chat-burbuja { opacity: 1; animation: none; }
 }
+
+/* ===== PREVENTA: comunicado especial y aviso ===== */
+@keyframes prev-caja { from { opacity: 0; transform: translateY(30px) scale(0.98); } to { opacity: 1; transform: none; } }
+.prev-caja { opacity: 0; }
+.prev-caja-visible { animation: prev-caja 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+@keyframes prev-chip { 0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.55); } 50% { transform: scale(1.04); box-shadow: 0 0 0 10px rgba(255, 255, 255, 0); } }
+.prev-chip { animation: prev-chip 2.2s ease-in-out infinite; }
+@keyframes prev-megafono { 0%, 70%, 100% { transform: rotate(0); } 75% { transform: rotate(-18deg); } 85% { transform: rotate(14deg); } 95% { transform: rotate(-8deg); } }
+.prev-megafono { animation: prev-megafono 2.4s ease-in-out infinite; transform-origin: 30% 60%; }
+@keyframes prev-brillo-texto { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+.prev-brillo-texto {
+  background: linear-gradient(100deg, #FFD6E0 30%, #FFFFFF 50%, #FFD6E0 70%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: prev-brillo-texto 3.2s linear infinite;
+  padding-right: 0.08em;
+}
+@keyframes prev-brillo { 0%, 100% { opacity: 0.1; transform: scale(0.6); } 50% { opacity: 0.85; transform: scale(1.2); } }
+.prev-brillo { animation: prev-brillo 3.4s ease-in-out infinite; }
+@keyframes prev-giro { from { transform: translateY(-40%) rotateX(80deg); opacity: 0; } to { transform: none; opacity: 1; } }
+.prev-giro { display: inline-block; animation: prev-giro 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes prev-tarjeta { from { opacity: 0; transform: translateY(40px) rotate(-1.5deg) scale(0.96); } to { opacity: 1; transform: none; } }
+.prev-tarjeta { opacity: 0; }
+.prev-tarjeta-visible { animation: prev-tarjeta 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+@keyframes prev-tachar { from { transform: scaleX(0) rotate(-6deg); } to { transform: scaleX(1) rotate(-6deg); } }
+.prev-tachar { transform: scaleX(0) rotate(-6deg); animation: prev-tachar 0.45s ease-out forwards; }
+@keyframes prev-precio-pop { 0% { transform: scale(1); } 40% { transform: scale(1.22); } 70% { transform: scale(0.96); } 100% { transform: scale(1); } }
+.prev-precio-listo { animation: prev-precio-pop 0.55s cubic-bezier(0.3, 1.4, 0.5, 1); }
+.prev-precio-listo::after {
+  content: ""; position: absolute; inset: -6px -10px; border-radius: 12px; pointer-events: none;
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 214, 224, 0.9) 50%, transparent 65%);
+  background-size: 250% 100%; mix-blend-mode: screen;
+  animation: prev-brillo-texto 2.6s linear infinite;
+}
+@keyframes prev-sello { 0% { opacity: 0; transform: scale(0.2) rotate(-90deg); } 70% { opacity: 1; transform: scale(1.12) rotate(8deg); } 100% { opacity: 1; transform: scale(1) rotate(-8deg); } }
+@keyframes prev-sello-late { 0%, 100% { transform: scale(1) rotate(-8deg); } 50% { transform: scale(1.07) rotate(-8deg); } }
+.prev-sello { opacity: 0; }
+.prev-sello-visible { animation: prev-sello 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) forwards, prev-sello-late 1.8s ease-in-out 2.2s infinite; }
+@keyframes prev-reflejo { 0%, 70% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+.prev-reflejo { background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.35) 50%, transparent 60%); animation: prev-reflejo 5s ease-in-out infinite; }
+
+/* Aviso de preventa (notificación al abrir la tienda) */
+@keyframes aviso-entrar { 0% { opacity: 0; transform: translateY(120%) scale(0.9); } 65% { opacity: 1; transform: translateY(-6%) scale(1.02); } 100% { opacity: 1; transform: none; } }
+@keyframes aviso-salir { to { opacity: 0; transform: translateY(120%) scale(0.92); } }
+.aviso-entrar { animation: aviso-entrar 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.1) both; }
+.aviso-salir { animation: aviso-salir 0.4s ease-in forwards; }
+@keyframes aviso-campana { 0%, 60%, 100% { transform: rotate(0); } 65% { transform: rotate(22deg); } 72% { transform: rotate(-18deg); } 79% { transform: rotate(12deg); } 86% { transform: rotate(-6deg); } }
+.aviso-campana { animation: aviso-campana 2.2s ease-in-out infinite; transform-origin: 50% 10%; }
+@keyframes aviso-precio { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+.aviso-precio { animation: aviso-precio 1.6s ease-in-out infinite; }
+.aviso-reflejo { background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.22) 50%, transparent 60%); animation: prev-reflejo 4s ease-in-out infinite; }
+.aviso-barra { transition: width 1s linear; }
+/* En la ficha (celular) hay una barra fija de compra: el aviso sube por encima. */
+@media (max-width: 1023px) {
+  body[data-ficha] .aviso-preventa { bottom: calc(env(safe-area-inset-bottom) + 84px); right: 12px; }
+}
+
+/* Precio de preventa en tarjetas y fichas */
+@keyframes prev-etiqueta { 0%, 100% { transform: rotate(-3deg) scale(1); } 50% { transform: rotate(-3deg) scale(1.06); } }
+.prev-etiqueta { animation: prev-etiqueta 1.8s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .prev-caja, .prev-tarjeta, .prev-sello { opacity: 1; }
+  .prev-caja-visible, .prev-tarjeta-visible, .prev-sello-visible, .prev-chip, .prev-megafono, .prev-brillo-texto, .prev-brillo,
+  .prev-giro, .prev-precio-listo, .prev-precio-listo::after, .prev-reflejo, .aviso-entrar, .aviso-campana, .aviso-precio,
+  .aviso-reflejo, .prev-etiqueta { animation: none; }
+  .prev-tachar { transform: scaleX(1) rotate(-6deg); animation: none; }
+}

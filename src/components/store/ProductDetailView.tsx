@@ -10,6 +10,7 @@ import { formatPrice } from "@/lib/format";
 import { buildWhatsAppUrl } from "@/lib/store/whatsapp";
 import { descripcionDeProducto, fotosDeProducto } from "@/lib/store/product-extras";
 import { ProductGallery } from "@/components/store/ProductGallery";
+import { FECHA_PREVENTA, precioVigente } from "@/lib/store/preventa";
 import type { ProductWithCategory } from "@/types/product";
 
 interface ProductDetailViewProps {
@@ -33,8 +34,9 @@ export function ProductDetailView({ product, related }: ProductDetailViewProps) 
     new Set([product.image_url, ...fotosDeProducto(product.id)].filter((src): src is string => Boolean(src)))
   );
 
+  const { precio, antes } = precioVigente(product);
   const whatsappUrl = buildWhatsAppUrl(
-    `Hola, me interesa el producto "${product.name}" (${formatPrice(product.price)}). ¿Sigue disponible?`
+    `Hola, me interesa el producto "${product.name}" (${formatPrice(precio)}${antes !== null ? ", precio de preventa" : ""}). ¿Sigue disponible?`
   );
 
   const preguntas = [
@@ -43,7 +45,7 @@ export function ProductDetailView({ product, related }: ProductDetailViewProps) 
     "¿Hacen envío a mi distrito?",
   ];
   const urlPregunta = (pregunta: string) =>
-    buildWhatsAppUrl(`Hola 👋 Me interesa el "${product.name}" (${formatPrice(product.price)}). ${pregunta}`);
+    buildWhatsAppUrl(`Hola 👋 Me interesa el "${product.name}" (${formatPrice(precio)}). ${pregunta}`);
 
   // En celular la barra fija de compra reemplaza al botón flotante de WhatsApp.
   useEffect(() => {
@@ -58,7 +60,7 @@ export function ProductDetailView({ product, related }: ProductDetailViewProps) 
       addItem({
         id: product.id,
         name: product.name,
-        price: product.price,
+        price: precio,
         image_url: product.image_url,
       });
     }
@@ -132,11 +134,23 @@ export function ProductDetailView({ product, related }: ProductDetailViewProps) 
               {product.name}
             </h1>
 
-            <div className="flex items-baseline gap-2 border-b border-stone-200 pb-4">
-              <span className="font-display text-2xl font-semibold text-[#C1375D] sm:text-3xl">
-                {formatPrice(product.price)}
-              </span>
-              <span className="text-xs text-stone-500">Precio unitario</span>
+            <div className="flex flex-col gap-2 border-b border-stone-200 pb-4">
+              <div className="flex flex-wrap items-baseline gap-2">
+                {antes !== null && (
+                  <span className="text-lg font-semibold text-stone-400 line-through decoration-[#C1375D] decoration-2">
+                    {formatPrice(antes)}
+                  </span>
+                )}
+                <span className="font-display text-2xl font-semibold text-[#C1375D] sm:text-3xl">
+                  {formatPrice(precio)}
+                </span>
+                <span className="text-xs text-stone-500">{antes !== null ? "Precio de preventa" : "Precio unitario"}</span>
+              </div>
+              {antes !== null && (
+                <span className="prev-etiqueta w-fit rounded-full bg-[#C1375D] px-3 py-1 text-xs font-bold text-white shadow">
+                  🎄 Preventa: ahorras {formatPrice(antes - precio)} · solo hasta el {FECHA_PREVENTA}
+                </span>
+              )}
             </div>
 
             {description && (
@@ -259,7 +273,7 @@ export function ProductDetailView({ product, related }: ProductDetailViewProps) 
         <div className="mx-auto flex max-w-[640px] items-center gap-2">
           <div className="min-w-0 flex-1 leading-tight">
             <p className="truncate text-[11px] text-stone-500">{product.name}</p>
-            <p className="font-display text-lg font-semibold text-[#C1375D]">{formatPrice(product.price)}</p>
+            <p className="font-display text-lg font-semibold text-[#C1375D]">{formatPrice(precio)}</p>
           </div>
           <button
             type="button"

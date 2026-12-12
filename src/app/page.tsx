@@ -7,6 +7,7 @@ import { ArrowRight, MessageCircle } from "lucide-react";
 import { useApiData } from "@/lib/api/use-api-data";
 import { storeApi } from "@/lib/store/api";
 import { buildWhatsAppUrl } from "@/lib/store/whatsapp";
+import { precioVigente } from "@/lib/store/preventa";
 import { formatPrice } from "@/lib/format";
 import {
   OCASIONES,
@@ -19,6 +20,7 @@ import {
 import type { ProductWithCategory } from "@/types/product";
 import { AppImage } from "@/components/AppImage";
 import { BannerNavidad } from "@/components/store/BannerNavidad";
+import { ComunicadoPreventa } from "@/components/store/ComunicadoPreventa";
 import { HeroVitrina, type ItemVitrina } from "@/components/store/HeroVitrina";
 import { OcasionIcono } from "@/components/store/OcasionIcono";
 import { ProductCard } from "@/components/store/ProductCard";
@@ -80,12 +82,12 @@ export default function Home() {
   // Vitrina del hero: foto elegida + enlace y precio reales del producto (por nombre).
   const vitrina: ItemVitrina[] = VITRINA_HERO.map((item) => {
     const producto = products.find((p) => p.name === item.nombre);
-    return { ...item, href: producto ? `/tienda/${producto.id}` : "/tienda", precio: producto?.price ?? null };
+    return { ...item, href: producto ? `/tienda/${producto.id}` : "/tienda", precio: producto ? precioVigente(producto).precio : null };
   });
   const sinTildes = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   const preciosNavidad = products
     .filter((p) => navidad.claves.some((clave) => sinTildes(p.name).includes(clave)))
-    .map((p) => p.price);
+    .map((p) => precioVigente(p).precio);
   const desdeNavidad = preciosNavidad.length ? formatPrice(Math.min(...preciosNavidad)) : null;
 
   return (
@@ -141,6 +143,9 @@ export default function Home() {
         {/* Banner lateral de Navidad */}
         <BannerNavidad href={`/ocasion/${navidad.slug}`} desde={desdeNavidad} />
       </section>
+
+      {/* COMUNICADO: precios de preventa (se oculta solo al terminar la preventa) */}
+      <ComunicadoPreventa enlaces={Object.fromEntries(products.map((p) => [p.name, `/tienda/${p.id}`]))} />
 
       {/* OCASIONES */}
       <section id="ocasiones" className="mx-auto w-full max-w-[1280px] scroll-mt-40 px-4 pt-14 sm:px-6 sm:pt-16">

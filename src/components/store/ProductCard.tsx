@@ -8,6 +8,7 @@ import { AppImage } from "@/components/AppImage";
 import { formatPrice } from "@/lib/format";
 import { miniatura } from "@/lib/store/home-content";
 import { fotosDeProducto } from "@/lib/store/product-extras";
+import { precioVigente } from "@/lib/store/preventa";
 import { useCartStore } from "@/store/cart.store";
 import type { ProductWithCategory } from "@/types/product";
 
@@ -28,13 +29,14 @@ export function ProductCard({ product, delay = 0 }: ProductCardProps) {
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
   const segundaFoto = fotosDeProducto(product.id)[0];
+  const { precio, antes } = precioVigente(product);
 
   const addToCart = () => {
     for (let index = 0; index < quantity; index += 1) {
       addItem({
         id: product.id,
         name: product.name,
-        price: product.price,
+        price: precio,
         image_url: product.image_url,
       });
     }
@@ -74,6 +76,11 @@ export function ProductCard({ product, delay = 0 }: ProductCardProps) {
           <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-[#A01C46] shadow-sm">
             Personalizado
           </span>
+          {antes !== null && (
+            <span className="prev-etiqueta absolute right-3 top-3 rounded-full bg-[#C1375D] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white shadow-md">
+              Preventa 🎄
+            </span>
+          )}
         </div>
       </Link>
 
@@ -85,7 +92,14 @@ export function ProductCard({ product, delay = 0 }: ProductCardProps) {
           {product.name}
         </Link>
 
-        <span className="text-lg font-bold text-[#C1375D]">{formatPrice(product.price)}</span>
+        {antes !== null ? (
+          <span className="flex items-baseline gap-2">
+            <span className="text-sm font-semibold text-stone-400 line-through decoration-[#C1375D] decoration-2">{formatPrice(antes)}</span>
+            <span className="text-lg font-bold text-[#C1375D]">{formatPrice(precio)}</span>
+          </span>
+        ) : (
+          <span className="text-lg font-bold text-[#C1375D]">{formatPrice(precio)}</span>
+        )}
 
         <div className="flex items-center gap-3" aria-label="Cantidad">
           <button
