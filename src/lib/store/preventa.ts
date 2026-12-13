@@ -1,10 +1,10 @@
 /**
- * Preventa de Navidad 2026: precios especiales vigentes hasta el 13 de diciembre (hora de Lima).
+ * Preventa de Navidad 2026: precios especiales vigentes hasta el 18 de diciembre (hora de Lima).
  * Pasada la fecha, el comunicado, el aviso y los precios de preventa desaparecen solos
  * y la tienda vuelve a mostrar el precio normal.
  */
-export const FIN_PREVENTA = new Date("2026-12-13T23:59:59-05:00").getTime();
-export const FECHA_PREVENTA = "13 de diciembre";
+export const FIN_PREVENTA = new Date("2026-12-18T23:59:59-05:00").getTime();
+export const FECHA_PREVENTA = "18 de diciembre";
 
 export interface ProductoPreventa {
   id: string;
