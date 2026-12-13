@@ -3,7 +3,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { Check, Megaphone, MessageCircle, Sparkles } from "lucide-react";
+import { ArrowRight, Check, Megaphone } from "lucide-react";
+
+import { WhatsAppIcon } from "@/components/cart/WhatsAppIcon";
 
 import { formatPrice } from "@/lib/format";
 import { buildWhatsAppUrl } from "@/lib/store/whatsapp";
@@ -95,8 +97,7 @@ function TarjetaPreventa({ p, i, href }: { p: ProductoPreventa; i: number; href:
   const [ref, visto] = useEnVista<HTMLDivElement>();
   const retraso = i * 160;
   const mensaje = `Hola 👋 Quiero el "${p.nombre}" a precio de preventa (${formatPrice(p.preventa)}) 🎄`;
-  const destino = href ?? buildWhatsAppUrl(mensaje) ?? "/tienda";
-  const externo = destino.startsWith("http");
+  const whatsapp = buildWhatsAppUrl(mensaje);
 
   return (
     <div
@@ -139,13 +140,20 @@ function TarjetaPreventa({ p, i, href }: { p: ProductoPreventa; i: number; href:
         <div className="mt-auto pt-1">
           <PrecioAnimado normal={p.normal} preventa={p.preventa} activo={visto} retraso={retraso} />
         </div>
-        {externo ? (
-          <a href={destino} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp btn-sm w-full gap-2">
-            <MessageCircle className="size-4" /> Lo quiero
+        {whatsapp && (
+          <a
+            href={whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-whatsapp btn-latido w-full gap-2 text-[15px]"
+            aria-label={`Pedir ${p.nombre} por WhatsApp a ${formatPrice(p.preventa)}`}
+          >
+            <WhatsAppIcon className="size-5" /> Pídelo por WhatsApp
           </a>
-        ) : (
-          <Link href={destino} className="btn btn-primario btn-sm w-full gap-2">
-            <Sparkles className="size-4" /> Lo quiero
+        )}
+        {href && (
+          <Link href={href} className="-mt-1 flex items-center gap-1 text-xs font-semibold text-[#A01C46] hover:underline">
+            Ver detalles del producto <ArrowRight className="size-3.5" />
           </Link>
         )}
       </div>
@@ -175,6 +183,7 @@ export function ComunicadoPreventa({ enlaces }: { enlaces: Record<string, string
   const [ref, visto] = useEnVista<HTMLDivElement>("0px");
   if (!ahora || !preventaActiva(ahora)) return null;
   const t = tiempoRestante(ahora);
+  const waGeneral = buildWhatsAppUrl(`Hola 👋 Quiero aprovechar la preventa de Navidad 🎄 (válida hasta el ${FECHA_PREVENTA}). ¿Me ayudan a separar mi regalo?`);
 
   return (
     <section id="preventa" className="mx-auto w-full max-w-[1280px] scroll-mt-40 px-4 pt-6 sm:px-6 sm:pt-10">
@@ -222,6 +231,15 @@ export function ComunicadoPreventa({ enlaces }: { enlaces: Record<string, string
             <TarjetaPreventa key={p.id} p={p} i={i} href={(p.enTienda && enlaces[p.enTienda]) || null} />
           ))}
         </div>
+
+        {waGeneral && (
+          <div className="relative mt-8 flex flex-col items-center gap-2 text-center">
+            <p className="font-display text-xl font-semibold sm:text-2xl">¿Quieres separar el tuyo? 🎁</p>
+            <a href={waGeneral} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp btn-latido btn-xl gap-2.5 px-8">
+              <WhatsAppIcon className="size-6" /> Pídelo por WhatsApp
+            </a>
+          </div>
+        )}
 
         <p className="relative mt-6 text-center text-xs text-white/75">
           Precios de preventa válidos hasta el {FECHA_PREVENTA} a las 11:59 p. m. (hora de Lima).
